@@ -1,0 +1,8 @@
+# EcoFlow Python Backend Dependencies
+torch>=2.6
+transformers
+fastapi
+uvicorn[standard]
+numpy
+psutil
+py-cpuinfo

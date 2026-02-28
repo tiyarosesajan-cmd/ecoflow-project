@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #030712; /* gray-950 */
+  --foreground: #f3f4f6; /* gray-100 */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Custom styles for glowing elements */
+.neon-pulse {
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.5), 0 0 30px rgba(52, 211, 153, 0.3);
+}
+
+.editor-container textarea {
+  outline: none !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #111827;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}

@@ -1,0 +1,58 @@
+# Ecoflow Frontend Implementation Plan
+
+This document outlines the architecture and implementation strategy for the Ecoflow "Hardware-Aware Green Profiler and Optimizer" frontend.
+
+## Goals
+
+Build a beautiful, responsive, model-agnostic Next.js frontend with a "Green Tech" aesthetic (dark grays + neon green).
+
+## Tech Stack
+
+*   **Framework:** Next.js (App Router, React)
+*   **Styling:** Tailwind CSS
+*   **Icons:** `lucide-react`
+*   **Code Highlighting/Editing:** Simple `textarea` or a lightweight editor component like `react-simple-code-editor` with `prismjs` (to avoid complex setup for a hackathon prototype while still looking good, but native textarea styled well is also an option; let's stick to a robust styled component or Monaco if easy, or just `react-simple-code-editor`).
+*   **Animations:** `framer-motion` (for smooth transitions between states and spinner animations).
+
+## State Management
+
+We will use React `useState` and `useReducer` or a custom hook to manage the main workflow state:
+*   `appState`: 'initial' | 'profiling' | 'profiled' | 'optimizing' | 'optimized'
+*   `hardwareSpecs`: `{ cpuModel: string, cores: number, tdp: number }`
+*   `inputCode`: `string`
+*   `optimizedCode`: `string`
+*   `initialProfile`: `{ time: number, classification: string, energy: number, carbon: number, explanation: string }`
+*   `optimizedProfile`: `{ time: number, energy: number, carbon: number }`
+*   `chatHistory`: `Array<{ role: 'user' | 'bot', content: string }>`
+
+## Mock APIs (To be implemented in a `lib/mockApi.ts` file)
+
+*   `fetchInitialProfile(code: string)`: Returns mock stats and classification after a delay.
+*   `fetchOptimizedProfile(code: string, classification: string)`: Returns improved mock stats.
+*   `generateGreenReport(stats)`: Returns a markdown formatted ESG report.
+*   `sendMessageToEcoBot(message: string, context: any)`: Returns contextual responses based on the current state and mock logic.
+*   `detectHardware()`: Returns mock AMD hardware specs.
+
+## Components Breakdown
+
+1.  **Layout & Theme**: Dark gray background (`bg-gray-950`), glowing neon green accents (`text-emerald-400`, glowing box shadows).
+2.  **HardwareConfig**: Toggle for Auto-Detect vs Manual, inputs for specs.
+3.  **CodeWorkspace**: Contains the code input, run buttons, and diff viewer.
+4.  **Dashboard**: Shows Energy/Carbon metrics in nice cards (Joules, gCO2).
+5.  **EcoBotChat**: A fixed sidebar or floating widget for the contextual assistant.
+6.  **GreenReport**: A detailed breakdown of "What changed in the code" (e.g., Loop transformations -> Cache locality), "How it saves energy" (Less cache misses -> less RAM calls -> lower watts), followed by the Markdown-rendered PR text area with copy functionality.
+
+## V2 Multi-Page Architecture
+To transition from an MVP to a full product, the App Router will be expanded:
+-   `/` (Landing Page): High-impact hero section, animated feature cards, and "Get Started" call to action.
+-   `/about`: Background on the GPU starvation/CPU inefficiency problem and the "Ecoflow Context/Team".
+-   `/login`: A stylized, mock authentication screen.
+-   `/dashboard`: The current MVP optimizer tool, refactored to use a symmetric `50/50` grid layout (`xl:col-span-6` for both left and right panes) for a balanced UI.
+
+Shared layout will include a `NavigationBar` component with quick links to these routes.
+
+## Verification Plan
+
+*   Manually test the end-to-end flow: Hardware Setup -> Paste Code -> Profile -> Greenify -> View Report & Chat.
+*   Verify aesthetic aligns with "Green Tech" (premium dark mode + neon).
+*   Verify responsiveness on desktop and mobile.
